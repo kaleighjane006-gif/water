@@ -1,6 +1,8 @@
 import requests
 import json
 from datetime import datetime
+import os
+
 
 # --- CONFIGURATION ---
 # List of up to 5 locations you want to monitor
@@ -12,8 +14,10 @@ LOCATIONS = [
     {"name": "Lang", "lat": 44.22697, "lon": -81.28896}
 ]
 
-# Slack webhook URL
-SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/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 "
+# Slack webhook URL loaded from environment variable
+SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL")
+if not SLACK_WEBHOOK_URL:
+    raise ValueError("SLACK_WEBHOOK_URL must be set in the environment")
 # ---------------------
 
 def check_rain_for_location(loc):
